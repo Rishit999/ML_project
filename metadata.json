@@ -1,0 +1,6 @@
+{
+  "name": "CarPricerAI",
+  "description": "Production-grade used car price prediction platform powered by machine learning, featuring distinct buyer/dealer/admin dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role-based attributes",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "dealer", "admin"] },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "companyName": { "type": "string" }
+      },
+      "required": ["uid", "email", "role", "approved", "createdAt"]
+    },
+    "Prediction": {
+      "title": "Prediction",
+      "description": "Logged machine-learning price prediction and features",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "features": { "type": "object" },
+        "predictedPrice": { "type": "number" },
+        "confidenceLower": { "type": "number" },
+        "confidenceUpper": { "type": "number" },
+        "marketBand": { "type": "string" },
+        "shapValues": { "type": "array" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "userId", "timestamp", "predictedPrice"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User metadata and roles"
+    },
+    "/predictions/{userId}/items/{predId}": {
+      "schema": "Prediction",
+      "description": "Predictions history of a specific user"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarPricerAI | Progressive XGBoost Car Valuation</title>
+    <script>
+      // Suppression script for benign development environment WebSocket notifications/overlays
+      window.addEventListener('unhandledrejection', function(event) {
+        const errorMsg = event.reason ? (event.reason.message || String(event.reason)) : '';
+        if (errorMsg.toLowerCase().includes('websocket')) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+      window.addEventListener('error', function(event) {
+        const errorMsg = event.message || '';
+        if (errorMsg.toLowerCase().includes('websocket')) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

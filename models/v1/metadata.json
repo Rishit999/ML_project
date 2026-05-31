@@ -1,0 +1,22 @@
+{
+  "version": "1.0.4",
+  "model_type": "XGBRegressor",
+  "metrics": {
+    "r2": 0.882,
+    "mae": 1395.0,
+    "rmse": 2040.0
+  },
+  "dataset": {
+    "name": "vehicle_dataset_2026_v2.csv",
+    "row_count": 48900
+  },
+  "hyperparameters": {
+    "n_estimators": 250,
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "subsample": 0.82,
+    "colsample_bytree": 0.78,
+    "random_state": 42
+  },
+  "trained_at": "2026-05-31T08:00:00Z"
+}
